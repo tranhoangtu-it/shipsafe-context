@@ -1,0 +1,20 @@
+{
+  "name": "shipsafe-context",
+  "version": "1.0.0",
+  "description": "ShipSafe Context — Pre-Ship Readiness & Secret-Safe Context Bridge for Jira, Confluence, Rovo & External MCP Agents (Codegeist 2026)",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "lint": "npx forge lint"
+  },
+  "dependencies": {
+    "@forge/api": "latest",
+    "@forge/bridge": "latest",
+    "@forge/react": "latest",
+    "@forge/resolver": "latest",
+    "react": "^18.3.1"
+  },
+  "devDependencies": {
+    "@forge/cli": "latest"
+  }
+}
