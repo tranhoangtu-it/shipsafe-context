@@ -58,3 +58,8 @@ forge register
 forge deploy
 forge install
 ```
+
+## Links
+- Demo video (3:50): https://youtu.be/cd-u6Nxbt6I
+- Devpost submission: https://devpost.com/software/shipsafe-context-bovjn9
+- One-click install (Jira + Confluence): https://is.gd/1qaNCT
