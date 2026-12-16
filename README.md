@@ -38,6 +38,10 @@ Copy `skills/shipsafe-context/SKILL.md` into `.claude/skills/shipsafe-context/SK
 | 4. Blocker & Dependency Health | 15 | Unresolved `is blocked by` link → forces **`BLOCKED`** |
 | 5. AI Agent Verification Trail | 15 | `FAILED` receipt → forces **`BLOCKED`** |
 
+## 1-Click Install on Your Jira & Confluence Cloud Site (Production `v2.0.0` · Runs on Atlassian)
+
+- **[Install ShipSafe Context (Atlassian Forge Distribution Link)](https://developer.atlassian.com/console/install/80ba744b-ce25-405d-a0ef-ee0bb6150a0e?signature=AYABeH8LU5AhfwFzGmt3bzDo5OMAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBKamoXpDB9CxokYYEI4yyYgAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDJf%2BC6uduBs%2Bhy1gqwIBEIA7wM3hARylNdi14SJLRi7C1ryD%2F5vsmFnibEpVE4GR1vcZ%2Fjai%2BLtNGXc3pVIKJWP6jD7qDj64W0Z4aygAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgExyLo7k90QcCbfqhgsRxc5AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMIgIkKyiC1%2BVbUad4AgEQgDun2U%2FUlYMQIKL6l7xvV4z1EXeh7Qhekj%2F%2BeLB%2ByJZV8284fL13paa4I6NCyh8eOJBF6aVNe%2FVacpcURAAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEARFnZC%2BoUkWPjoVzMY8kbN0AAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAxdi9T3V3n0nFeWUjwCARCAOyJy44stthgQOQQv8Zr0ztNQyud4WsBZOHVH8awOQJ8JoYL4SQWn4EGh2siIS6TYv2lVQQEn2iyk11iLAgAAAAAMAAAQAAAAAAAAAAAAAAAAAOFRCxx2zrwqsdqV%2ByXEk9f%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADKuGI%2B6yKrStt6vD09xorknwa8onsQ6adgB%2B7sLwPPVsyBSTctddoIKBnbOsDHzI1nA3hSYg0%2FO7VzrqiPUJ72lGKE%3D&product=jira&product=confluence)**
+
 ## Local Verification & Forge Lint
 
 ```bash
