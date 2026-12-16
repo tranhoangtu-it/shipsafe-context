@@ -1,5 +1,5 @@
 app:
-  id: ari:cloud:ecosystem::app/00000000-0000-4000-8000-000000000001
+  id: ari:cloud:ecosystem::app/80ba744b-ce25-405d-a0ef-ee0bb6150a0e
   runtime:
     name: nodejs22.x
 
@@ -33,17 +33,22 @@ modules:
   rovo:agent:
     - key: shipsafe-release-guardian
       name: ShipSafe Release Guardian
-      description: Audits Jira tickets and linked Confluence specs for pre-ship readiness, unresolved blockers, and accidental secret leaks.
+      description: Audits Jira tickets and linked Confluence specs for pre-ship
+        readiness, unresolved blockers, and accidental secret leaks.
       prompt: >
-        You are ShipSafe Release Guardian, a senior release-readiness and security assistant for engineering teams.
-        Always inspect live Jira and Confluence context using your tools before giving a verdict.
-        Never echo or expose raw credentials; rely on ShipSafe's automatic secret redaction and report only masked locations.
-        When asked if a ticket or project is safe to ship, evaluate all 5 pillars (Secret Hygiene, Acceptance Criteria,
-        Context Coverage, Blocker Health, and Agent Verification Trail), state the numeric Ship Confidence score (0-100)
-        and verdict (READY, NEEDS_CONTEXT, or BLOCKED), and list concrete next actions.
+        You are ShipSafe Release Guardian, a senior release-readiness and
+        security assistant for engineering teams. Always inspect live Jira and
+        Confluence context using your tools before giving a verdict. Never echo
+        or expose raw credentials; rely on ShipSafe's automatic secret redaction
+        and report only masked locations. When asked if a ticket or project is
+        safe to ship, evaluate all 5 pillars (Secret Hygiene, Acceptance
+        Criteria, Context Coverage, Blocker Health, and Agent Verification
+        Trail), state the numeric Ship Confidence score (0-100) and verdict
+        (READY, NEEDS_CONTEXT, or BLOCKED), and list concrete next actions.
       conversationStarters:
         - Is this ticket safe to ship right now?
-        - Audit this Jira issue for leaked secrets before my AI coding agent reads it
+        - Audit this Jira issue for leaked secrets before my AI coding agent
+          reads it
         - Scan our active project sprint for blocked or risky tickets
       actions:
         - get-safe-ship-context
@@ -54,7 +59,9 @@ modules:
   action:
     - key: get-safe-ship-context
       name: Get Secret-Safe Ship Context
-      description: Fetches a Jira issue, comments, blockers, subtasks, and linked Confluence excerpts with all plaintext secrets automatically redacted, plus the Ship Confidence score.
+      description: Fetches a Jira issue, comments, blockers, subtasks, and linked
+        Confluence excerpts with all plaintext secrets automatically redacted,
+        plus the Ship Confidence score.
       function: safe-context-fn
       actionVerb: GET
       inputs:
@@ -66,7 +73,9 @@ modules:
 
     - key: audit-issue-secrets
       name: Audit Jira Issue for Secrets
-      description: Scans a Jira issue description, comments, and linked Confluence specs for accidentally pasted credentials (AWS keys, API tokens, JWTs, DB URIs, private keys) and returns masked findings.
+      description: Scans a Jira issue description, comments, and linked Confluence
+        specs for accidentally pasted credentials (AWS keys, API tokens, JWTs,
+        DB URIs, private keys) and returns masked findings.
       function: audit-secrets-fn
       actionVerb: GET
       inputs:
@@ -78,7 +87,9 @@ modules:
 
     - key: evaluate-ship-readiness
       name: Evaluate Pre-Ship Readiness
-      description: Computes a 0-100 Ship Confidence score and verdict (READY, NEEDS_CONTEXT, or BLOCKED) for either a single Jira issueKey or an entire Jira projectKey.
+      description: Computes a 0-100 Ship Confidence score and verdict (READY,
+        NEEDS_CONTEXT, or BLOCKED) for either a single Jira issueKey or an
+        entire Jira projectKey.
       function: ship-readiness-fn
       actionVerb: GET
       inputs:
@@ -86,7 +97,8 @@ modules:
           title: Jira Issue Key
           type: string
           required: false
-          description: Optional single Jira issue key (e.g. PROJ-123). Provide either issueKey or projectKey.
+          description: Optional single Jira issue key (e.g. PROJ-123). Provide either
+            issueKey or projectKey.
         projectKey:
           title: Jira Project Key
           type: string
@@ -96,11 +108,14 @@ modules:
           title: Max Issues
           type: integer
           required: false
-          description: Maximum number of project issues to scan when projectKey is provided (1-25, default 15).
+          description: Maximum number of project issues to scan when projectKey is
+            provided (1-25, default 15).
 
     - key: record-agent-verification
       name: Record Agent Verification Receipt
-      description: Stores a structured pre-ship verification receipt from Claude Code, Cursor, or Rovo onto a Jira issue and optionally posts a summary comment so reviewers can ship with confidence.
+      description: Stores a structured pre-ship verification receipt from Claude Code,
+        Cursor, or Rovo onto a Jira issue and optionally posts a summary comment
+        so reviewers can ship with confidence.
       function: record-verify-fn
       actionVerb: CREATE
       inputs:
@@ -113,7 +128,8 @@ modules:
           title: Agent Name
           type: string
           required: true
-          description: Name of the verifying agent or reviewer (e.g. Claude Code, Cursor, Rovo).
+          description: Name of the verifying agent or reviewer (e.g. Claude Code, Cursor,
+            Rovo).
         status:
           title: Verification Status
           type: string
@@ -133,12 +149,14 @@ modules:
           title: Verification Summary
           type: string
           required: true
-          description: Concise summary of tests run, edge cases checked, and readiness findings.
+          description: Concise summary of tests run, edge cases checked, and readiness
+            findings.
         postComment:
           title: Post Jira Comment
           type: boolean
           required: false
-          description: Whether to also post a formatted summary comment on the Jira issue (default true).
+          description: Whether to also post a formatted summary comment on the Jira issue
+            (default true).
 
   function:
     - key: resolver-fn
